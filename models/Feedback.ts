@@ -1,0 +1,18 @@
+
+import mongoose from "mongoose";
+
+const FeedbackSchema = new mongoose.Schema({
+    title: {type: String, required: true},
+    description: {type: String, required: true},
+    status: {
+        type: String,
+        default: "open",
+        enum: ["open", "in-progress", "done"],
+
+    },
+    upvotes: {type: Number, default: 0},
+
+}, {timestamps: true} 
+ )
+
+ export default mongoose.models.Feedback || mongoose.model("Feedback", FeedbackSchema);
